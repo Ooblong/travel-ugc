@@ -19,7 +19,7 @@ window.SITE = {
   // so keep your strongest shots near the top of this list.
   // (photo-12.jpg is left out: it's an alternate edit of photo-11, the same night-sky shot.)
   photos: [
-    { src: "images/wheel/photo-22.jpg", alt: "Hotel lounge with velvet armchairs and warm ceiling lights" },
+    // HIDDEN for now (remove the // to show again): { src: "images/wheel/photo-22.jpg", alt: "Hotel lounge with velvet armchairs and warm ceiling lights" },
     { src: "images/wheel/photo-23.jpg", alt: "Ring chandelier hanging beneath a glass skylight" },
     { src: "images/wheel/photo-21.jpg", alt: "Warm-lit lobby lounge with sculpture and floating staircase" },
     { src: "images/wheel/photo-24.jpg", alt: "Meadow path leading toward rocky mountain peaks" },
@@ -87,13 +87,13 @@ window.SITE = {
     {
       title: "Hotels & Dining",
       items: [
-        { src: "images/originals/photo-22.jpg", alt: "Hotel lounge with velvet armchairs and warm ceiling lights" },
-        { src: "images/originals/photo-23.jpg", alt: "Ring chandelier hanging beneath a glass skylight" },
-        { src: "images/originals/photo-21.jpg", alt: "Warm-lit lobby lounge with sculpture and floating staircase" },
-        { src: "images/originals/photo-15.jpg", alt: "Seafood lunch on a terrace overlooking a mountain village" },
         { src: "images/originals/photo-26.jpg", alt: "Brunch spread with eggs, Turkish eggs, a latte and sourdough on a marble table" },
         { src: "images/originals/photo-25.jpg", alt: "Iced matcha latte in a glass jar at a brunch table" },
-        { video: "videos/clip-02.mp4", poster: "videos/clip-02-poster.jpg", alt: "Fried fish with salad and lemon on a sunny terrace with palm trees" }
+        { src: "images/originals/photo-15.jpg", alt: "Seafood lunch on a terrace overlooking a mountain village" },
+        { video: "videos/clip-02.mp4", poster: "videos/clip-02-poster.jpg", alt: "Fried fish with salad and lemon on a sunny terrace with palm trees" },
+        // HIDDEN for now (remove the // to show again): { src: "images/originals/photo-22.jpg", alt: "Hotel lounge with velvet armchairs and warm ceiling lights" },
+        { src: "images/originals/photo-23.jpg", alt: "Ring chandelier hanging beneath a glass skylight" },
+        { src: "images/originals/photo-21.jpg", alt: "Warm-lit lobby lounge with sculpture and floating staircase" }
       ]
     },
     {
