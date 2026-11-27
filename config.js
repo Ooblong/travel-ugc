@@ -24,6 +24,7 @@ window.SITE = {
     { src: "images/wheel/photo-21.jpg", alt: "Warm-lit lobby lounge with sculpture and floating staircase" },
     { src: "images/wheel/photo-24.jpg", alt: "Meadow path leading toward rocky mountain peaks" },
     { src: "images/wheel/photo-15.jpg", alt: "Seafood lunch on a terrace overlooking a mountain village" },
+    { src: "images/wheel/photo-26.jpg", alt: "Brunch spread with eggs, Turkish eggs, a latte and sourdough on a marble table" },
     { src: "images/wheel/photo-02.jpg", alt: "Cathedral nave leading to a sunlit marble altar" },
     { src: "images/wheel/photo-14.jpg", alt: "Green valley and village seen from a mountain peak" },
     { src: "images/wheel/photo-10.jpg", alt: "Lighthouse glowing under a moonlit sky" },
@@ -42,6 +43,7 @@ window.SITE = {
     { src: "images/wheel/photo-19.jpg", alt: "Dog napping under a pine tree on a mountain trail" },
     { src: "images/wheel/photo-01.jpg", alt: "Gilded coffered ceiling with framed paintings" },
     { src: "images/wheel/photo-07.jpg", alt: "Carved marble relief of a saint and cherubs" },
+    { src: "images/wheel/photo-25.jpg", alt: "Iced matcha latte in a glass jar at a brunch table" },
   ],
 
   // Social links shown under the bio. Add more like: { label: "TikTok", url: "https://www.tiktok.com/@yourname" }
@@ -89,6 +91,8 @@ window.SITE = {
         { src: "images/originals/photo-23.jpg", alt: "Ring chandelier hanging beneath a glass skylight" },
         { src: "images/originals/photo-21.jpg", alt: "Warm-lit lobby lounge with sculpture and floating staircase" },
         { src: "images/originals/photo-15.jpg", alt: "Seafood lunch on a terrace overlooking a mountain village" },
+        { src: "images/originals/photo-26.jpg", alt: "Brunch spread with eggs, Turkish eggs, a latte and sourdough on a marble table" },
+        { src: "images/originals/photo-25.jpg", alt: "Iced matcha latte in a glass jar at a brunch table" },
         { video: "videos/clip-02.mp4", poster: "videos/clip-02-poster.jpg", alt: "Fried fish with salad and lemon on a sunny terrace with palm trees" }
       ]
     },
