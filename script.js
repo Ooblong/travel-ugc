@@ -507,7 +507,8 @@
     // Liquid reveal: a wavy blob that grows from the centre until it covers the screen
     function reveal(L, done) {
       cancelAnimationFrame(revealRaf);
-      if (reduce) { L.style.clipPath = "none"; L.style.transform = "none"; done(); return; }
+      var inner = L.firstElementChild;                   // zoom the picture inside, never the layer, so the layer always fills the screen edge to edge
+      if (reduce) { L.style.clipPath = "none"; inner.style.transform = "none"; done(); return; }
       var w = screen.clientWidth, h = screen.clientHeight, maxR = Math.hypot(w, h) / 2 + 8;
       var t0 = performance.now(), dur = 700, phase = Math.random() * 6;
       function frame(now) {
@@ -520,9 +521,9 @@
           pts.push((w / 2 + rr * Math.cos(th)).toFixed(1) + "px " + (h / 2 + rr * Math.sin(th)).toFixed(1) + "px");
         }
         L.style.clipPath = "polygon(" + pts.join(",") + ")";
-        L.style.transform = "scale(" + (0.93 + 0.07 * e) + ")";
+        inner.style.transform = "scale(" + (1.08 - 0.08 * e) + ")";   // settles from a slight zoom to normal
         if (p < 1) revealRaf = requestAnimationFrame(frame);
-        else { L.style.clipPath = "none"; L.style.transform = "none"; done(); }
+        else { L.style.clipPath = "none"; inner.style.transform = "none"; done(); }
       }
       L.style.clipPath = "polygon(50% 50%, 50% 50%, 50% 50%)";
       revealRaf = requestAnimationFrame(frame);
@@ -530,6 +531,13 @@
 
     function show(first) {
       var it = R[mod(active)], L = makeLayer(it, mod(active)), old = curLayer;
+      // Scrolling quickly can start a new reveal before the last one finished: snap the unfinished one
+      // to full screen and drop anything older, so there's always one complete picture underneath (no gaps).
+      cancelAnimationFrame(revealRaf);
+      if (old) { old.style.clipPath = "none"; if (old.firstElementChild) old.firstElementChild.style.transform = "none"; }
+      [].slice.call(screen.querySelectorAll(".reel-media")).forEach(function (x) {
+        if (x !== old) { var ov = x.querySelector("video"); if (ov) ov.pause(); x.remove(); }
+      });
       screen.appendChild(L); curLayer = L;
       playIfVisible(L);
       if (first || !old) { if (old) old.remove(); return; }
