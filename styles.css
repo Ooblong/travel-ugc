@@ -445,6 +445,7 @@ body.lb-open .wn { display: none; }
 @media (max-width: 809px) {
   .reels__stage { -webkit-mask-image: none; mask-image: none; }   /* phones: no edge fade */
   .reels__controls { margin-top: 20px; }
+  .reels { padding-bottom: 56px; }   /* phones: tighter gap before the PHOTOS section */
 }
 @media (hover: none) { .reels__btn { display: none; } .reels__controls { gap: 0; } }   /* phones: swipe instead of arrows */
 @media (prefers-reduced-motion: reduce) { .reel-card { transition: none; } }
