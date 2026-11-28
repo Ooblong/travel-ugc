@@ -76,6 +76,19 @@ window.SITE = {
   servicesNote: "Every project is quoted to fit your property.",
   servicesLink: "Email me for a custom quote",
 
+  /* VIDEO section (phone carousel). Vertical (9:16) videos work best.
+     For each video add a line like:
+       { video: "videos/reel-01.mp4", poster: "videos/reel-01-poster.jpg", label: "Hotel room tour" },
+     - poster: a still frame shown on the stacked cards and while the video loads (keeps the page fast)
+     - leave video "" to show a grey "coming soon" placeholder
+     3 or more videos look best; with 5+ the stack fills both sides of the phone. */
+  reels: [
+    { video: "videos/clip-02.mp4", poster: "videos/clip-02-poster.jpg", label: "Terrace lunch" },
+    { video: "videos/clip-01.mp4", poster: "videos/clip-01-poster.jpg", label: "Mountain river walk" },
+    { video: "videos/clip-03.mp4", poster: "videos/clip-03-poster.jpg", label: "London Bridge Christmas market" },
+    { video: "", poster: "", label: "Video 04" }
+  ],
+
   /* WORK section: a wall of tiles, one per photo/video, arranged group by group in this order,
      each group under its own numbered heading.
      Hovering a tile shows its group title. Clicking opens it full-screen.

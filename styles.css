@@ -370,6 +370,79 @@ body.lb-open .wn { display: none; }
   .contact__form { grid-template-columns: 1fr; }
 }
 
+/* ---------- Video showcase (phone stack carousel) ----------
+   Geometry measured from the reference at full size (--s = 1): phone 326 x 706 with a 11px bezel,
+   cards 290 x 594 with 22px corners; cards sit 268, 490, 713px from centre at 92%, 84%, 76% size.
+   Everything scales with --s, set in script.js to fit the screen. */
+.reels { padding-left: 0; padding-right: 0; overflow: hidden; }
+.reels .section__title { margin-left: 20px; margin-right: 20px; }
+.reels__stage {
+  --s: 1;
+  position: relative; height: calc(706px * var(--s) + 48px); outline: none;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  /* cards melt away towards the screen edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+.reels__stage:focus-visible .phone { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink), 0 30px 60px -24px rgba(0,0,0,.45); }
+.reels__cards { position: absolute; inset: 0; }
+.reel-card {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(290px * var(--s)); height: calc(594px * var(--s));
+  margin: calc(-297px * var(--s)) 0 0 calc(-145px * var(--s));
+  border-radius: calc(22px * var(--s)); overflow: hidden; background: var(--tile);
+  box-shadow: 0 18px 40px -20px rgba(0,0,0,.35);
+  transition: transform .65s cubic-bezier(.22,1,.36,1), opacity .45s ease, filter .65s ease;
+  will-change: transform; cursor: pointer;
+}
+.reel-card img, .reel-media img, .reel-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Placeholder (until real videos are added) */
+.reel-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: linear-gradient(160deg, var(--ph-a, #e9e5df), var(--ph-b, #d9d4cc)); color: rgba(26,26,26,.55); text-align: center; }
+.reel-ph svg { width: 34%; max-width: 64px; opacity: .7; }
+.reel-ph b { font-weight: 500; font-size: calc(18px * var(--s, 1)); letter-spacing: -.01em; color: rgba(26,26,26,.7); }
+.reel-ph span { font-family: var(--font-ui); font-size: calc(12px * var(--s, 1)); letter-spacing: .06em; text-transform: uppercase; }
+
+/* The phone */
+.phone {
+  position: absolute; left: 50%; top: 24px; z-index: 100;
+  width: calc(326px * var(--s)); height: calc(706px * var(--s)); margin-left: calc(-163px * var(--s));
+  padding: calc(11px * var(--s)); border-radius: calc(54px * var(--s));
+  background: linear-gradient(140deg, #4a4d53 0%, #1b1d21 18%, #2c2f34 50%, #121316 82%, #3b3e44 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), inset 0 0 0 calc(4px * var(--s)) #0c0d0f, 0 30px 60px -24px rgba(0,0,0,.45), 0 8px 18px -8px rgba(0,0,0,.25);
+  pointer-events: none;
+}
+.phone::before, .phone::after {   /* side buttons */
+  content: ""; position: absolute; width: calc(3px * var(--s)); border-radius: 2px; background: linear-gradient(90deg, #2e3136, #4b4e54);
+}
+.phone::before { left: calc(-2px * var(--s)); top: 22%; height: 11%; box-shadow: 0 calc(-58px * var(--s)) 0 0 #3a3d42; }
+.phone::after { right: calc(-2px * var(--s)); top: 27%; height: 15%; }
+.phone__screen { position: relative; width: 100%; height: 100%; border-radius: calc(44px * var(--s)); overflow: hidden; background: #0c0d0f; isolation: isolate; }
+.phone__island { position: absolute; left: 50%; top: calc(22px * var(--s)); width: calc(96px * var(--s)); height: calc(28px * var(--s)); margin-left: calc(-48px * var(--s));
+  border-radius: 999px; background: #050505; z-index: 3; }
+.phone__bar { position: absolute; left: 50%; bottom: calc(19px * var(--s)); width: calc(110px * var(--s)); height: calc(4px * var(--s)); margin-left: calc(-55px * var(--s));
+  border-radius: 999px; background: rgba(255,255,255,.85); z-index: 3; mix-blend-mode: difference; }
+.reel-media { position: absolute; inset: 0; will-change: transform, clip-path; }
+
+/* Controls under the phone */
+.reels__controls { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 28px; }
+.reels__btn {
+  width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
+  background: var(--bg); color: var(--ink); border: 1px solid rgba(26,26,26,.1); transition: transform .2s, background .2s;
+}
+.reels__btn:hover { transform: scale(1.06); background: #fff; }
+.reels__btn svg { width: 22px; height: 22px; }
+.reels .reels__btn:focus-visible { border-radius: 50%; }
+.reels__count { margin: 0; min-width: 64px; text-align: center; font-family: var(--font-ui); font-size: 14px; letter-spacing: -.02em; color: var(--muted); }
+.reels__count b { color: var(--ink); font-weight: 400; }
+@media (max-width: 809px) {
+  .reels__stage { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); }
+  .reels__controls { margin-top: 20px; }
+}
+@media (hover: none) { .reels__btn { display: none; } .reels__controls { gap: 0; } }   /* phones: swipe instead of arrows */
+@media (prefers-reduced-motion: reduce) { .reel-card { transition: none; } }
+
 /* ---------- Full-screen viewer ---------- */
 .lb { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; flex-direction: column; }
 .lb[hidden] { display: none; }

@@ -416,6 +416,208 @@
   window.addEventListener("resize", checkWork);
   checkWork();
 
+  /* ---- Video showcase: phone stack carousel ----
+     Cards stack out from behind a central phone; the active video plays (muted) inside the phone.
+     Navigating slides/scales every card one place along, and the new video is revealed on the
+     phone screen with a "liquid" blob that grows from the centre while the picture settles from 93% to 100%. */
+  (function reelsCarousel() {
+    var R = S.reels || [], n = R.length;
+    var stage = document.getElementById("reels-stage");
+    if (!stage || !n) { var sec = document.getElementById("reels"); if (sec) sec.hidden = true; return; }
+    var cardsEl = document.getElementById("reels-cards"), screen = document.getElementById("phone-screen"),
+        countEl = document.getElementById("reels-count"),
+        prevBtn = document.getElementById("reels-prev"), nextBtn = document.getElementById("reels-next");
+    var active = 0, scale = 1, inView = false, cards = [], curLayer = null, revealRaf = 0;
+    var PH = [["#ebe7e1", "#d8d2c9"], ["#e3e7e6", "#cfd6d4"], ["#e9e3e5", "#d6cdd0"], ["#e6e4dc", "#d3d0c4"]];
+    var PLAY = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 16.5v15l12-7.5z" fill="currentColor"/></svg>';
+
+    function placeholder(it, i) {
+      var d = document.createElement("div");
+      d.className = "reel-ph";
+      d.style.setProperty("--ph-a", PH[i % PH.length][0]); d.style.setProperty("--ph-b", PH[i % PH.length][1]);
+      d.innerHTML = PLAY + "<b></b><span>Coming soon</span>";
+      d.querySelector("b").textContent = it.label || ("Video " + (i + 1));
+      return d;
+    }
+
+    /* Endless loop: "active" is a position on an infinite strip (…, -1, 0, 1, 2, …) and each position
+       shows video (position mod n). The stack always has 3 cards each side of the phone, repeating your
+       videos as needed, so browsing never hits an end: new cards slide in from the edges, old ones slide out.
+       Stacked cards show a still (poster) only — no video downloads for the side cards. */
+    var SIDE = n > 1 ? 3 : 0, cardMap = {};
+    function mod(v) { return ((v % n) + n) % n; }
+    function makeCard(v) {
+      var i = mod(v), it = R[i], c = document.createElement("div");
+      c.className = "reel-card";
+      if (it.poster) { var im = new Image(); im.src = it.poster; im.alt = ""; im.loading = "lazy"; im.decoding = "async"; c.appendChild(im); }
+      else c.appendChild(placeholder(it, i));
+      c.setAttribute("aria-hidden", "true");
+      c._v = v;
+      c.addEventListener("click", function () { if (!stage._dragged) go(c._v); });
+      cardsEl.appendChild(c); cardMap[v] = c;
+      return c;
+    }
+    function place(c, d) {
+      var a = Math.abs(d);
+      var x = d === 0 ? 0 : Math.sign(d) * (46 + 222 * a) * scale;
+      c.style.transform = "translate3d(" + x + "px,0,0) scale(" + (1 - 0.08 * a) + ")";
+      c.style.zIndex = String(50 - a * 10);
+      c.style.opacity = a > SIDE ? "0" : "1";          // one extra card each side waits, invisible, to slide in
+      c.style.filter = a >= 2 ? "brightness(.96)" : "none";
+    }
+    function layout() {
+      for (var v = active - SIDE - 1; v <= active + SIDE + 1; v++) if (!cardMap[v]) makeCard(v);
+      Object.keys(cardMap).forEach(function (k) {
+        var c = cardMap[k], d = c._v - active;
+        if (Math.abs(d) > SIDE + 1) {                   // slid off the end: fade out, then remove
+          delete cardMap[k];
+          place(c, Math.sign(d) * (SIDE + 2)); c.style.opacity = "0";
+          setTimeout(function () { c.remove(); }, 700);
+        } else place(c, d);
+      });
+      countEl.innerHTML = "<b>" + pad(mod(active) + 1) + "</b> / " + pad(n);
+      prevBtn.hidden = nextBtn.hidden = n < 2;
+    }
+    function pad(v) { return (v < 10 ? "0" : "") + v; }
+
+    // Screen content for the active video
+    function makeLayer(it, i) {
+      var L = document.createElement("div");
+      L.className = "reel-media";
+      if (it.video) {
+        var v = document.createElement("video");
+        v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", "");
+        v.preload = "metadata";
+        if (it.poster) v.poster = it.poster;
+        v.dataset.src = it.video;                      // real source attached only when the section is near the screen
+        v.setAttribute("aria-label", it.label || "Video");
+        L.appendChild(v);
+      } else L.appendChild(placeholder(it, i));
+      return L;
+    }
+    function playIfVisible(L) {
+      var v = L && L.querySelector("video");
+      if (!v) return;
+      if (inView && !reduce) {
+        if (!v.src && v.dataset.src) v.src = v.dataset.src;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else v.pause();
+    }
+
+    // Liquid reveal: a wavy blob that grows from the centre until it covers the screen
+    function reveal(L, done) {
+      cancelAnimationFrame(revealRaf);
+      if (reduce) { L.style.clipPath = "none"; L.style.transform = "none"; done(); return; }
+      var w = screen.clientWidth, h = screen.clientHeight, maxR = Math.hypot(w, h) / 2 + 8;
+      var t0 = performance.now(), dur = 700, phase = Math.random() * 6;
+      function frame(now) {
+        var p = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);                     // ease-out
+        var r = maxR * e, wob = 0.07 * (1 - e), pts = [];
+        for (var k = 0; k < 40; k++) {
+          var th = (k / 40) * Math.PI * 2;
+          var rr = r * (1 + wob * Math.sin(5 * th + phase + p * 6) + wob * 0.6 * Math.sin(3 * th - phase));
+          pts.push((w / 2 + rr * Math.cos(th)).toFixed(1) + "px " + (h / 2 + rr * Math.sin(th)).toFixed(1) + "px");
+        }
+        L.style.clipPath = "polygon(" + pts.join(",") + ")";
+        L.style.transform = "scale(" + (0.93 + 0.07 * e) + ")";
+        if (p < 1) revealRaf = requestAnimationFrame(frame);
+        else { L.style.clipPath = "none"; L.style.transform = "none"; done(); }
+      }
+      L.style.clipPath = "polygon(50% 50%, 50% 50%, 50% 50%)";
+      revealRaf = requestAnimationFrame(frame);
+    }
+
+    function show(first) {
+      var it = R[mod(active)], L = makeLayer(it, mod(active)), old = curLayer;
+      screen.appendChild(L); curLayer = L;
+      playIfVisible(L);
+      if (first || !old) { if (old) old.remove(); return; }
+      reveal(L, function () {
+        [].slice.call(screen.querySelectorAll(".reel-media")).forEach(function (x) { if (x !== curLayer) { var ov = x.querySelector("video"); if (ov) ov.pause(); x.remove(); } });
+      });
+    }
+
+    function go(v) {                                     // v = position on the endless strip
+      if (n < 2 || v === active) return;
+      active = v; layout(); show(false);
+    }
+    prevBtn.addEventListener("click", function () { go(active - 1); });
+    nextBtn.addEventListener("click", function () { go(active + 1); });
+    stage.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(active + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(active - 1); }
+    });
+
+    // Swipe (touch) and drag (mouse): a quick 40px sideways move changes video
+    var sx = null, sy = null;
+    stage.addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; stage._dragged = false; });
+    stage.addEventListener("pointermove", function (e) {
+      if (sx !== null && Math.abs(e.clientX - sx) > 8 && Math.abs(e.clientX - sx) > Math.abs(e.clientY - sy)) stage._dragged = true;
+    });
+    function endDrag(e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(active + (dx < 0 ? 1 : -1));
+      sx = null;
+      setTimeout(function () { stage._dragged = false; }, 0);
+    }
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", function () { sx = null; });
+
+    // Scroll wheel / trackpad (like the reference), anywhere over the video section:
+    // - sideways swipe: previous / next, looping endlessly
+    // - up/down scroll: steps through the videos; at the last video (scrolling down) or the first
+    //   (scrolling up) the page carries on scrolling, so visitors never get stuck in the section.
+    // Rhythm measured on the reference: one mouse-wheel click = one video; a continuous trackpad scroll
+    // keeps stepping about every quarter-second (a 1s scroll moves ~4 videos). Tiny nudges do nothing.
+    var section = document.getElementById("reels"), wAcc = 0, wLast = 0, wStep = 0, wPassing = false, wPassEnd = 0;
+    var STEP_AT = 50, COOLDOWN = 240;
+    section.addEventListener("wheel", function (e) {
+      var horiz = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      var delta = horiz ? e.deltaX : e.deltaY;
+      if (e.deltaMode === 1) delta *= 33;               // some mice report "lines" instead of pixels
+      var now = performance.now();
+      if (now - wLast > 220 || Math.sign(delta) !== Math.sign(wAcc)) wAcc = 0;   // new gesture or new direction
+      wLast = now;
+      if (!horiz) {
+        var atEnd = (delta > 0 && mod(active) === n - 1) || (delta < 0 && mod(active) === 0);
+        // at the first/last video, let the page carry on — but not in the same instant we arrived there,
+        // so the page doesn't lurch while the last step is still animating
+        if (wPassing || (atEnd && now - wStep > 350)) {
+          wPassing = true;
+          clearTimeout(wPassEnd); wPassEnd = setTimeout(function () { wPassing = false; }, 220);
+          return;
+        }
+      }
+      e.preventDefault();
+      wAcc += delta;
+      if (Math.abs(wAcc) >= STEP_AT && now - wStep >= COOLDOWN) {
+        go(active + (wAcc > 0 ? 1 : -1));
+        wStep = now; wAcc = 0;
+      }
+    }, { passive: false });
+
+    // Fit the carousel to the screen: full size on big screens, scaled down on smaller ones
+    function fit() {
+      scale = Math.max(0.5, Math.min(1, (window.innerHeight * 0.74) / 706, (window.innerWidth * 0.62) / 326));
+      stage.style.setProperty("--s", scale.toFixed(3));
+      layout();
+    }
+    window.addEventListener("resize", fit);
+
+    // Only play (and download) the active video while the section is on screen
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        inView = es[0].isIntersecting;
+        playIfVisible(curLayer);
+      }, { rootMargin: "200px 0px", threshold: 0.15 }).observe(stage);
+    }
+    document.addEventListener("visibilitychange", function () { if (document.hidden && curLayer) { var v = curLayer.querySelector("video"); if (v) v.pause(); } else playIfVisible(curLayer); });
+
+    fit(); show(true);
+  })();
+
   /* ---- Full-screen viewer ---- */
   var lb = document.getElementById("lb"), stage = document.getElementById("lb-stage"),
       lbTitle = document.getElementById("lb-title"), lbCount = document.getElementById("lb-count"),

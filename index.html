@@ -89,6 +89,29 @@
       <div class="work__grid" id="work-grid"></div>
     </section>
 
+    <!-- Short-form video showcase (after the photography). Built from the "reels" list in config.js.
+         Interaction modelled on the "Phone Stack Carousel" reference: stacked cards behind a central phone. -->
+    <section class="section reels" id="reels" aria-labelledby="reels-title">
+      <h2 class="section__title" id="reels-title">VIDEO</h2>
+      <div class="reels__stage" id="reels-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Short-form videos. Use the left and right arrow keys to browse.">
+        <div class="reels__cards" id="reels-cards"></div>
+        <div class="phone" aria-hidden="true">
+          <div class="phone__screen" id="phone-screen"></div>
+          <span class="phone__island"></span>
+          <span class="phone__bar"></span>
+        </div>
+      </div>
+      <div class="reels__controls">
+        <button class="reels__btn" id="reels-prev" type="button" aria-label="Previous video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="reels__count" id="reels-count" aria-live="polite"></p>
+        <button class="reels__btn" id="reels-next" type="button" aria-label="Next video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+
     <!-- Section 3: Services. Rows are built from the "services" list in config.js -->
     <section class="section services" id="services" aria-labelledby="services-title">
       <div class="services__side">
