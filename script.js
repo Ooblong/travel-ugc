@@ -485,21 +485,45 @@
       var L = document.createElement("div");
       L.className = "reel-media";
       if (it.video) {
-        var v = document.createElement("video");
-        v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", "");
-        v.preload = "metadata";
-        if (it.poster) v.poster = it.poster;
-        v.dataset.src = it.video;                      // real source attached only when the section is near the screen
-        v.setAttribute("aria-label", it.label || "Video");
-        L.appendChild(v);
+        // The still frame sits underneath, so the screen is never black while the video loads or buffers.
+        // The video fades in on top only once it's actually playing.
+        var f = document.createElement("div");
+        f.className = "reel-frame";
+        if (it.poster) { var im = new Image(); im.src = it.poster; im.alt = ""; im.decoding = "async"; f.appendChild(im); }
+        f.appendChild(videoFor(i));
+        L.appendChild(f);
       } else L.appendChild(placeholder(it, i));
       return L;
+    }
+
+    // One video player per video, kept after first use: going back to a video doesn't download it again.
+    var pool = {}, isPhone = window.matchMedia("(max-width: 809px)").matches;
+    function srcFor(it) { return (isPhone && it.mobile) ? it.mobile : it.video; }   // lighter copy on phones
+    function videoFor(i) {
+      if (pool[i]) return pool[i];
+      var it = R[i], v = document.createElement("video");
+      v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", "");
+      v.preload = "metadata";
+      if (it.poster) v.poster = it.poster;
+      v.dataset.src = srcFor(it);                       // real source attached only when the section is near the screen
+      v.setAttribute("aria-label", it.label || "Video");
+      v.addEventListener("playing", function () { v.classList.add("is-ready"); preloadNext(); });
+      pool[i] = v;
+      return v;
+    }
+    // While one video plays, quietly start loading the next one so it's ready when you swipe
+    function preloadNext() {
+      var j = mod(active + 1), it = R[j];
+      if (!it || !it.video || !inView) return;
+      var nv = videoFor(j);
+      if (!nv.src) { nv.preload = "auto"; nv.src = nv.dataset.src; nv.load(); }
     }
     function playIfVisible(L) {
       var v = L && L.querySelector("video");
       if (!v) return;
       if (inView && !reduce) {
         if (!v.src && v.dataset.src) v.src = v.dataset.src;
+        if (v.readyState >= 3) v.classList.add("is-ready");
         var p = v.play(); if (p && p.catch) p.catch(function () {});
       } else v.pause();
     }
@@ -536,13 +560,15 @@
       cancelAnimationFrame(revealRaf);
       if (old) { old.style.clipPath = "none"; if (old.firstElementChild) old.firstElementChild.style.transform = "none"; }
       [].slice.call(screen.querySelectorAll(".reel-media")).forEach(function (x) {
-        if (x !== old) { var ov = x.querySelector("video"); if (ov) ov.pause(); x.remove(); }
+        if (x !== old) { var ov = x.querySelector("video"); if (ov && ov !== L.querySelector("video")) ov.pause(); x.remove(); }
       });
       screen.appendChild(L); curLayer = L;
       playIfVisible(L);
       if (first || !old) { if (old) old.remove(); return; }
       reveal(L, function () {
-        [].slice.call(screen.querySelectorAll(".reel-media")).forEach(function (x) { if (x !== curLayer) { var ov = x.querySelector("video"); if (ov) ov.pause(); x.remove(); } });
+        [].slice.call(screen.querySelectorAll(".reel-media")).forEach(function (x) {
+          if (x !== curLayer) { var ov = x.querySelector("video"); if (ov && ov !== curLayer.querySelector("video")) ov.pause(); x.remove(); }
+        });
       });
     }
 

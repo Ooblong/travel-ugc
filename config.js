@@ -79,14 +79,15 @@ window.SITE = {
   /* VIDEO section (phone carousel). Vertical (9:16) videos work best.
      For each video add a line like:
        { video: "videos/reel-01.mp4", poster: "videos/reel-01-poster.jpg", label: "Hotel room tour" },
+     - mobile: optional lighter copy used on phones (faster to start on mobile data)
      - poster: a still frame shown on the stacked cards and while the video loads (keeps the page fast)
      - leave video "" to show a grey "coming soon" placeholder
      3 or more videos look best; with 5+ the stack fills both sides of the phone. */
   reels: [
-    { video: "videos/clip-02.mp4", poster: "videos/clip-02-poster.jpg", label: "Terrace lunch" },
-    { video: "videos/clip-01.mp4", poster: "videos/clip-01-poster.jpg", label: "Mountain river walk" },
-    { video: "videos/clip-03.mp4", poster: "videos/clip-03-poster.jpg", label: "London Bridge Christmas market" },
-    { video: "videos/clip-05.mp4", poster: "videos/clip-05-poster.jpg", label: "Countryside walk, Farnham" }
+    { video: "videos/clip-02.mp4", mobile: "videos/clip-02-m.mp4", poster: "videos/clip-02-poster.jpg", label: "Terrace lunch" },
+    { video: "videos/clip-01.mp4", mobile: "videos/clip-01-m.mp4", poster: "videos/clip-01-poster.jpg", label: "Mountain river walk" },
+    { video: "videos/clip-03.mp4", mobile: "videos/clip-03-m.mp4", poster: "videos/clip-03-poster.jpg", label: "London Bridge Christmas market" },
+    { video: "videos/clip-05.mp4", mobile: "videos/clip-05-m.mp4", poster: "videos/clip-05-poster.jpg", label: "Countryside walk, Farnham" }
   ],
 
   /* WORK section: a wall of tiles, one per photo/video, arranged group by group in this order,
@@ -103,7 +104,7 @@ window.SITE = {
         { src: "images/originals/photo-26.jpg", alt: "Brunch spread with eggs, Turkish eggs, a latte and sourdough on a marble table" },
         { src: "images/originals/photo-25.jpg", alt: "Iced matcha latte in a glass jar at a brunch table" },
         { src: "images/originals/photo-15.jpg", alt: "Seafood lunch on a terrace overlooking a mountain village" },
-        { video: "videos/clip-02.mp4", poster: "videos/clip-02-poster.jpg", alt: "Fried fish with salad and lemon on a sunny terrace with palm trees" },
+        { video: "videos/clip-02.mp4", mobile: "videos/clip-02-m.mp4", poster: "videos/clip-02-poster.jpg", alt: "Fried fish with salad and lemon on a sunny terrace with palm trees" },
         // HIDDEN for now (remove the // to show again): { src: "images/originals/photo-22.jpg", alt: "Hotel lounge with velvet armchairs and warm ceiling lights" },
         { src: "images/originals/photo-23.jpg", alt: "Ring chandelier hanging beneath a glass skylight" },
         { src: "images/originals/photo-21.jpg", alt: "Warm-lit lobby lounge with sculpture and floating staircase" }
@@ -112,7 +113,7 @@ window.SITE = {
     {
       title: "Places & Landscapes",
       items: [
-        { video: "videos/clip-01.mp4", poster: "videos/clip-01-poster.jpg", alt: "Walking across a wooden footbridge over a turquoise mountain river" },
+        { video: "videos/clip-01.mp4", mobile: "videos/clip-01-m.mp4", poster: "videos/clip-01-poster.jpg", alt: "Walking across a wooden footbridge over a turquoise mountain river" },
         { src: "images/originals/photo-18.jpg", alt: "Mountain valley under a bright cloudy sky" },
         { src: "images/originals/photo-14.jpg", alt: "Green valley and village seen from a mountain peak" },
         { src: "images/originals/photo-20.jpg", alt: "Turquoise mountain river in summer" },
