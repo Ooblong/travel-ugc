@@ -86,7 +86,7 @@ window.SITE = {
     { video: "videos/clip-02.mp4", poster: "videos/clip-02-poster.jpg", label: "Terrace lunch" },
     { video: "videos/clip-01.mp4", poster: "videos/clip-01-poster.jpg", label: "Mountain river walk" },
     { video: "videos/clip-03.mp4", poster: "videos/clip-03-poster.jpg", label: "London Bridge Christmas market" },
-    { video: "", poster: "", label: "Video 04" }
+    { video: "videos/clip-04.mp4", poster: "videos/clip-04-poster.jpg", label: "Autumn countryside walk" }
   ],
 
   /* WORK section: a wall of tiles, one per photo/video, arranged group by group in this order,
