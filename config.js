@@ -44,7 +44,7 @@ window.SITE = {
     { src: "images/wheel/photo-19.jpg", alt: "Dog napping under a pine tree on a mountain trail" },
     { src: "images/wheel/photo-01.jpg", alt: "Gilded coffered ceiling with framed paintings" },
     { src: "images/wheel/photo-07.jpg", alt: "Carved marble relief of a saint and cherubs" },
-    { src: "images/wheel/photo-25.jpg", alt: "Iced matcha latte in a glass jar at a brunch table" },
+    { src: "images/wheel/photo-25.jpg", alt: "Iced matcha latte in a glass jar at a brunch table" }
   ],
 
   // Social links shown under the bio. Add more like: { label: "TikTok", url: "https://www.tiktok.com/@yourname" }
@@ -106,7 +106,6 @@ window.SITE = {
         { src: "images/originals/photo-25.jpg", alt: "Iced matcha latte in a glass jar at a brunch table" },
         { src: "images/originals/photo-27.jpg", alt: "Fresh salad with tomato, cucumber, red onion and sliced egg on a patterned tiled table" },
         { src: "images/originals/photo-15.jpg", alt: "Seafood lunch on a terrace overlooking a mountain village" },
-        { video: "videos/clip-02.mp4", mobile: "videos/clip-02-m.mp4", poster: "videos/clip-02-poster.jpg", alt: "Fried fish with salad and lemon on a sunny terrace with palm trees" },
         // HIDDEN for now (remove the // to show again): { src: "images/originals/photo-22.jpg", alt: "Hotel lounge with velvet armchairs and warm ceiling lights" },
         { src: "images/originals/photo-23.jpg", alt: "Ring chandelier hanging beneath a glass skylight" },
         { src: "images/originals/photo-21.jpg", alt: "Warm-lit lobby lounge with sculpture and floating staircase" }
@@ -115,7 +114,6 @@ window.SITE = {
     {
       title: "Places & Landscapes",
       items: [
-        { video: "videos/clip-01.mp4", mobile: "videos/clip-01-m.mp4", poster: "videos/clip-01-poster.jpg", alt: "Walking across a wooden footbridge over a turquoise mountain river" },
         { src: "images/originals/photo-18.jpg", alt: "Mountain valley under a bright cloudy sky" },
         { src: "images/originals/photo-14.jpg", alt: "Green valley and village seen from a mountain peak" },
         { src: "images/originals/photo-20.jpg", alt: "Turquoise mountain river in summer" },
