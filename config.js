@@ -20,6 +20,7 @@ window.SITE = {
   // (photo-12.jpg is left out: it's an alternate edit of photo-11, the same night-sky shot.)
   photos: [
     // HIDDEN for now (remove the // to show again): { src: "images/wheel/photo-22.jpg", alt: "Hotel lounge with velvet armchairs and warm ceiling lights" },
+    { src: "images/wheel/photo-28.jpg", alt: "Cartier storefront on New Bond Street lit up for Christmas with a giant golden gift orbit" },
     { src: "images/wheel/photo-23.jpg", alt: "Ring chandelier hanging beneath a glass skylight" },
     { src: "images/wheel/photo-21.jpg", alt: "Warm-lit lobby lounge with sculpture and floating staircase" },
     { src: "images/wheel/photo-24.jpg", alt: "Meadow path leading toward rocky mountain peaks" },
@@ -127,6 +128,7 @@ window.SITE = {
     {
       title: "Architecture & Detail",
       items: [
+        { src: "images/originals/photo-28.jpg", alt: "Cartier storefront on New Bond Street lit up for Christmas with a giant golden gift orbit" },
         { src: "images/originals/photo-02.jpg", alt: "Cathedral nave leading to a sunlit marble altar" },
         { src: "images/originals/photo-03.jpg", alt: "Baroque altar sculpture with golden rays" },
         { src: "images/originals/photo-08.jpg", alt: "Frescoed cathedral dome seen from below" },
