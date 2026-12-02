@@ -21,7 +21,32 @@
   }
   var ul = document.getElementById("social");
   S.socials.forEach(function (s) { addLink(ul, s.label, s.url, true); });
-  addLink(ul, S.email, mailto, false);   // shows your address; opens an email to it
+  // Email: shows your address; clicking copies it (instead of opening an email app)
+  addLink(ul, S.email, mailto, false);
+  (function () {
+    var a = ul.lastChild.querySelector("a"), label = a.querySelector(".link__label"), t = 0;
+    // copy icon (two overlapping sheets) instead of the arrow; a tick shows briefly after copying
+    var COPY = '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="4.5" y="4.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 2.5h-5a2 2 0 0 0-2 2v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+    var TICK = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3 5.8 10 11 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var track = a.querySelector(".link__track");
+    track.innerHTML = COPY + COPY;
+    a.removeAttribute("href"); a.setAttribute("role", "button"); a.tabIndex = 0;
+    a.setAttribute("aria-label", "Copy email address " + S.email); a.style.cursor = "copy";
+    function fallbackCopy() {
+      var ta = document.createElement("textarea"); ta.value = S.email; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {} ta.remove();
+    }
+    function copy(e) {
+      e.preventDefault();
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(S.email).catch(fallbackCopy);
+      else fallbackCopy();
+      label.textContent = "Copied!"; track.innerHTML = TICK + TICK; clearTimeout(t);
+      t = setTimeout(function () { label.textContent = S.email; track.innerHTML = COPY + COPY; }, 1600);
+    }
+    a.addEventListener("click", copy);
+    a.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") copy(e); });
+  })();
 
   /* ---- Cursor dot (Aerra-style) ----
      Replaces the normal pointer (hidden via the has-dot class) and follows the mouse.
