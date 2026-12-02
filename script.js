@@ -452,7 +452,7 @@
     var cardsEl = document.getElementById("reels-cards"), screen = document.getElementById("phone-screen"),
         countEl = document.getElementById("reels-count"),
         prevBtn = document.getElementById("reels-prev"), nextBtn = document.getElementById("reels-next");
-    var active = 0, scale = 1, inView = false, cards = [], curLayer = null, revealRaf = 0;
+    var active = 0, scale = 1, inView = false, cards = [], curLayer = null, revealRaf = 0, dir = 1;   // dir: 1 = moved to the next video, -1 = back
     var PH = [["#ebe7e1", "#d8d2c9"], ["#e3e7e6", "#cfd6d4"], ["#e9e3e5", "#d6cdd0"], ["#e6e4dc", "#d3d0c4"]];
     var PLAY = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 16.5v15l12-7.5z" fill="currentColor"/></svg>';
 
@@ -558,7 +558,10 @@
       cancelAnimationFrame(revealRaf);
       var inner = L.firstElementChild;                   // zoom the picture inside, never the layer, so the layer always fills the screen edge to edge
       if (reduce) { L.style.clipPath = "none"; inner.style.transform = "none"; done(); return; }
-      var w = screen.clientWidth, h = screen.clientHeight, maxR = Math.hypot(w, h) / 2 + 8;
+      // The blob grows from the screen's edge (like the reference), not its centre:
+      // the right edge when moving to the next video, the left edge when going back.
+      var w = screen.clientWidth, h = screen.clientHeight, ox = dir < 0 ? 0 : w, oy = h / 2;
+      var maxR = Math.hypot(w, h / 2) + 8;                 // just reaches the far corners (the wobble has died out by then)
       var t0 = performance.now(), dur = 700, phase = Math.random() * 6;
       function frame(now) {
         var p = Math.min(1, (now - t0) / dur);
@@ -567,14 +570,15 @@
         for (var k = 0; k < 40; k++) {
           var th = (k / 40) * Math.PI * 2;
           var rr = r * (1 + wob * Math.sin(5 * th + phase + p * 6) + wob * 0.6 * Math.sin(3 * th - phase));
-          pts.push((w / 2 + rr * Math.cos(th)).toFixed(1) + "px " + (h / 2 + rr * Math.sin(th)).toFixed(1) + "px");
+          pts.push((ox + rr * Math.cos(th)).toFixed(1) + "px " + (oy + rr * Math.sin(th)).toFixed(1) + "px");
         }
         L.style.clipPath = "polygon(" + pts.join(",") + ")";
         inner.style.transform = "scale(" + (1.08 - 0.08 * e) + ")";   // settles from a slight zoom to normal
         if (p < 1) revealRaf = requestAnimationFrame(frame);
         else { L.style.clipPath = "none"; inner.style.transform = "none"; done(); }
       }
-      L.style.clipPath = "polygon(50% 50%, 50% 50%, 50% 50%)";
+      var o = ox + "px " + oy + "px";
+      L.style.clipPath = "polygon(" + o + "," + o + "," + o + ")";
       revealRaf = requestAnimationFrame(frame);
     }
 
@@ -599,6 +603,7 @@
 
     function go(v) {                                     // v = position on the endless strip
       if (n < 2 || v === active) return;
+      dir = v > active ? 1 : -1;
       active = v; layout(); show(false);
     }
     prevBtn.addEventListener("click", function () { go(active - 1); });
