@@ -136,6 +136,11 @@
     li.querySelector(".svc__title").textContent = s.title;
     li.querySelector(".svc__detail").textContent = s.detail || "";
     li.querySelector(".svc__type").textContent = s.type || "";
+    if (s.link) {                                       // optional small arrow link under the detail
+      var more = document.createElement("ul"); more.className = "hero__links svc__more";
+      addLink(more, s.link.label, s.link.url, false);
+      li.appendChild(more);
+    }
     svc.appendChild(li);
   });
   document.getElementById("svc-note").textContent = S.servicesNote || "";

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Websites | Sairah González</title>
+  <meta name="description" content="Thoughtfully designed digital experiences for places worth discovering. Websites for hotels, cafés, restaurants and holiday rentals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400&display=swap" rel="stylesheet">
+  <!-- Root-relative paths so this works at both /web-design and /web-design/ -->
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    /* Floating back button: same frosted glass as the nav */
+    .back {
+      position: fixed; z-index: 60;
+      /* centred at the bottom; width fits the content, so it stays centred whatever the text */
+      left: 0; right: 0; margin-inline: auto; width: max-content;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      /* arrow + text; a little less padding on the arrow side so the pair looks optically centred */
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      height: 44px; padding: 0 18px 0 13px; line-height: 1;
+      border-radius: 14px; border: 1px solid rgba(26,26,26,.1); isolation: isolate;
+      background: linear-gradient(180deg, rgba(255,255,255,.7) 0%, rgba(249,249,249,.45) 100%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+      box-shadow: inset 0 -10px 20px -14px rgba(255,255,255,.7), 0 8px 24px -12px rgba(26,26,26,.18);
+      font-family: var(--font-ui); font-size: 14px; letter-spacing: -.02em; color: var(--ink); cursor: pointer;
+      opacity: 0; translate: 0 8px;
+      animation: back-in .6s cubic-bezier(.22,1,.36,1) .4s forwards;
+      transition: scale .15s cubic-bezier(.22,1,.36,1), background-color .2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .back svg { display: block; flex: none; width: 16px; height: 16px; transition: translate .35s cubic-bezier(.22,1,.36,1); }
+    .back span { display: block; }
+    @media (hover: hover) {
+      .back:hover { background-color: rgba(255,255,255,.5); }
+      .back:hover svg { translate: -2px 0; }
+    }
+    .back:active { scale: .96; }
+    .back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    @keyframes back-in { to { opacity: 1; translate: 0 0; } }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .back { background: rgba(249,249,249,.95); } }
+    @media (prefers-reduced-motion: reduce) { .back { animation: none; opacity: 1; translate: none; } }
+  </style>
+</head>
+<body class="page-wd">
+
+  <!-- Same nav as the home page; section links go back to the home page -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="/" aria-label="Veya, home">
+      <svg class="nav__mark" viewBox="0 0 21 21" aria-hidden="true">
+        <g fill="currentColor">
+          <circle cx="10.5" cy="2.39" r="2.39"/><circle cx="16.24" cy="4.76" r="2.39"/>
+          <circle cx="18.61" cy="10.5" r="2.39"/><circle cx="16.24" cy="16.24" r="2.39"/>
+          <circle cx="10.5" cy="18.61" r="2.39"/><circle cx="4.76" cy="16.24" r="2.39"/>
+          <circle cx="2.39" cy="10.5" r="2.39"/><circle cx="4.76" cy="4.76" r="2.39"/>
+        </g>
+      </svg>VEYA
+    </a>
+    <nav class="nav__links" id="nav-links" aria-label="Main">
+      <a href="/#work">PHOTOS</a>
+      <a href="/#services">SERVICES</a>
+      <a href="/web-design" aria-current="page">WEB DESIGN</a>
+      <a href="/#about">ABOUT</a>
+      <a href="/#contact">CONTACT</a>
+    </nav>
+    <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="section wd-hero" aria-labelledby="wd-title">
+      <h1 class="section__title wd-hero__title" id="wd-title">WEBSITES.</h1>
+      <p class="wd-hero__copy">Thoughtfully designed digital experiences for places worth discovering.</p>
+    </section>
+
+    <!-- Projects are built from the "websites" list in config.js -->
+    <section class="section wd-work" aria-label="Website projects">
+      <div class="wd-filters" id="wd-filters" role="group" aria-label="Filter projects by category" hidden></div>
+      <ul class="wd-grid" id="wd-grid"></ul>
+      <p class="wd-empty" id="wd-empty" hidden>New projects are on their way.</p>
+      <p class="wd-status" id="wd-status" aria-live="polite"></p>
+    </section>
+
+    <section class="section wd-cta" aria-labelledby="wd-cta-title">
+      <h2 class="wd-cta__title" id="wd-cta-title">Have a place worth discovering?</h2>
+      <p class="wd-cta__copy">Tell me about your hotel, café, restaurant or holiday rental, and the website you have in mind.</p>
+      <ul class="hero__links wd-cta__links" id="wd-cta-links"></ul>
+    </section>
+  </main>
+
+  <!-- Floating back button: returns to the page the visitor came from
+       (e.g. the Veya bio link page), or to the home page if they arrived directly -->
+  <a class="back" id="back" href="/" aria-label="Go back">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg><span>Back</span>
+  </a>
+  <script>
+    (function () {
+      var back = document.getElementById("back");
+      var ref = document.referrer;
+      var sameUrl = ref && ref.split("#")[0] === location.href.split("#")[0];
+      if (ref && !sameUrl) back.href = ref;        // came from another page (bio site, home page...)
+      back.addEventListener("click", function (e) {
+        // If this tab has history from the previous page, step back so its scroll position is kept
+        if (ref && !sameUrl && history.length > 1) { e.preventDefault(); history.back(); }
+      });
+    })();
+  </script>
+
+  <script src="/config.js"></script>
+  <script src="/web-design.js"></script>
+</body>
+</html>

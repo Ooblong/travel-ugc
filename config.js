@@ -67,14 +67,37 @@ window.SITE = {
   ],
 
   /* SERVICES section: numbered automatically (01, 02...). Edit, add or remove lines freely.
-     title = main text, detail = small grey line under it, type = label on the right */
+     title = main text, detail = small grey line under it, type = label on the right
+     link (optional) = a small text link with an arrow under the detail, e.g. { label: "See more", url: "/page" } */
   services: [
     { title: "Property Photography", detail: "Rooms, interiors, exteriors and amenities.", type: "Photography" },
     { title: "Short-Form Video", detail: "Property tours, cinematic reels and promotional videos.", type: "Video" },
     { title: "Booking & Website Content", detail: "Visuals that showcase your property and encourage bookings.", type: "Photo & Video" },
     { title: "Social Media & Ad Content", detail: "Visuals for your own social channels and advertising.", type: "Photo & Video" },
-    { title: "Lifestyle & Hospitality Content", detail: "Guest experiences, food, drinks and memorable details.", type: "Photo & Video" }
+    { title: "Lifestyle & Hospitality Content", detail: "Guest experiences, food, drinks and memorable details.", type: "Photo & Video" },
+    { title: "Web Design", detail: "Beautiful, custom websites for hotels, cafés, restaurants and holiday rentals.", type: "Design & Development",
+      link: { label: "Explore websites", url: "/web-design" } }
   ],
+  /* WEB DESIGN page (/web-design): your website projects, shown in this order.
+     To add a project:
+       1. Put a screenshot of the website in images/websites/ (wide, e.g. 1600 x 1000; the top of the
+          screenshot is what shows, so a full-page capture works too).
+       2. Add a line like this (copy, then change the words):
+          { name: "Project name", category: "Hotels", kind: "client", image: "images/websites/project-name.jpg", url: "https://example.com" },
+     - category: any name; a filter button appears for each category that has at least one project.
+     - kind: "client" (made for a client) or "concept" (a self-initiated concept project).
+     - url: the live website. Leave "" if there isn't one (e.g. a concept), and the "View website" link is hidden. */
+  websites: [
+    { name: "Epsom Stays", category: "Holiday Rentals", image: "images/websites/epsom-stays.jpg", url: "https://epsomstays.oplex.ai/" },
+    { name: "On Cabin Time", category: "Holiday Rentals", image: "images/websites/on-cabin-time.jpg", url: "https://oncabintime.oplex.ai/" },
+    { name: "Seas the Day Together", category: "Holiday Rentals", image: "images/websites/seas-the-day.jpg", url: "https://seastheday.oplex.ai/" },
+    { name: "Sunlit & Saltwater Escapes", category: "Holiday Rentals", image: "images/websites/florida-escapes.jpg", url: "https://floridaescapes.oplex.ai/" }
+  ],
+  // Order of the filter buttons (after "All"). Categories with no projects are hidden automatically;
+  // a category used by a project but missing here is added at the end.
+  websiteCategories: ["Holiday Rentals", "Hotels", "Cafés & Restaurants"],
+  websitesEmail: "Email me about a website",
+
   servicesNote: "Every project is quoted to fit your property.",
   servicesLink: "Email me for a custom quote",
 
