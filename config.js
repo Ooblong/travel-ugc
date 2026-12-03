@@ -98,8 +98,8 @@ window.SITE = {
   websiteCategories: ["Holiday Rentals", "Hotels", "Cafés & Restaurants"],
   websitesEmail: "Email me about a website",
 
-  servicesNote: "Every project is quoted to fit your property.",
-  servicesLink: "Email me for a custom quote",
+  servicesNote: "",   // e.g. "Every project is quoted to fit your property." (leave "" to hide)
+  servicesLink: "",   // e.g. "Email me for a custom quote" (leave "" to hide)
 
   /* VIDEO section (phone carousel). Vertical (9:16) videos work best.
      For each video add a line like:

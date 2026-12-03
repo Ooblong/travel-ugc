@@ -319,6 +319,7 @@ body.lb-open .wn { display: none; }
 .svc__more .link:hover, .svc__more .link:focus-visible { color: var(--ink); }
 .svc__note { margin: 40px 0 0; font-size: 18px; font-weight: 300; line-height: 1.2; color: var(--muted); }
 .svc__cta { justify-content: flex-start; margin-top: 12px; }
+.svc__note:empty, .svc__cta:empty { display: none; }   /* nothing set in config.js: no gap */
 
 @media (max-width: 809px) {
   .services { grid-template-columns: 1fr; }
