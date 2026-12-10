@@ -32,7 +32,7 @@ window.SITE = {
     { src: "images/wheel/photo-09.jpg", alt: "Alpine-style chalet on a sunny village street" },
     { src: "images/wheel/photo-08.jpg", alt: "Frescoed cathedral dome seen from below" },
     { src: "images/wheel/photo-18.jpg", alt: "Mountain valley under a bright cloudy sky" },
-    { src: "images/wheel/photo-27.jpg", alt: "Fresh salad with tomato, cucumber, red onion and sliced egg on a patterned tiled table" },
+    { src: "images/wheel/photo-27.jpg", alt: "Two avocado toasts and a latte on a café terrace table outside El Lugar que no Existe" },
     { src: "images/wheel/photo-05.jpg", alt: "Marble lectern beneath stained-glass star windows" },
     { src: "images/wheel/photo-16.jpg", alt: "Tall umbrella pines beside an old brick wall" },
     { src: "images/wheel/photo-11.jpg", alt: "Starry night sky above pine trees" },
@@ -128,7 +128,7 @@ window.SITE = {
       items: [
         { src: "images/originals/photo-26.jpg", alt: "Brunch spread with eggs, Turkish eggs, a latte and sourdough on a marble table" },
         { src: "images/originals/photo-25.jpg", alt: "Iced matcha latte in a glass jar at a brunch table" },
-        { src: "images/originals/photo-27.jpg", alt: "Fresh salad with tomato, cucumber, red onion and sliced egg on a patterned tiled table" },
+        { src: "images/originals/photo-27.jpg", alt: "Two avocado toasts and a latte on a café terrace table outside El Lugar que no Existe" },
         { src: "images/originals/photo-15.jpg", alt: "Seafood lunch on a terrace overlooking a mountain village" },
         // HIDDEN for now (remove the // to show again): { src: "images/originals/photo-22.jpg", alt: "Hotel lounge with velvet armchairs and warm ceiling lights" },
         { src: "images/originals/photo-23.jpg", alt: "Ring chandelier hanging beneath a glass skylight" },
